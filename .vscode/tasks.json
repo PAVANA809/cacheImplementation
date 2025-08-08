@@ -1,0 +1,59 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compile Cache Implementations",
+            "type": "shell",
+            "command": "mvn",
+            "args": ["clean", "compile"],
+            "group": "build",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Test Cache Implementations",
+            "type": "shell",
+            "command": "mvn",
+            "args": ["test"],
+            "group": "test",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Cache Demo",
+            "type": "shell",
+            "command": "mvn",
+            "args": ["exec:java", "-Dexec.mainClass=com.cache.implementations.CacheDemo"],
+            "group": "build",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": false
+        },
+        {
+            "label": "Run Performance Test",
+            "type": "shell",
+            "command": "mvn",
+            "args": ["exec:java", "-Dexec.mainClass=com.cache.implementations.performance.CachePerformanceTest"],
+            "group": "build",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": false
+        },
+        {
+            "label": "Generate Coverage Report",
+            "type": "shell",
+            "command": "mvn",
+            "args": ["jacoco:report"],
+            "group": "build",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        }
+    ]
+}
